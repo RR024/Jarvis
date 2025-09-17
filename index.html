@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. - Just A Rather Very Intelligent System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="jarvis.css">
+</head>
+<body>
+    <div class="circuit-overlay"></div>
+    
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">J.A.R.V.I.S. <span>AI</span></div>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#download">Download</a></li>
+                    <li><a href="#api">API</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Meet Your Personal AI Assistant</h1>
+                <p class="hero-subtitle">Just A Rather Very Intelligent System - Powered by Advanced AI</p>
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn">Try It Now</a>
+                    <a href="#features" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="section-title">Features</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3 class="feature-title">Advanced AI</h3>
+                    <p class="feature-description">Powered by cutting-edge language models, providing intelligent and contextual responses to complex queries.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎙️</div>
+                    <h3 class="feature-title">Voice Recognition</h3>
+                    <p class="feature-description">Activate with the wake word "Hey Jarvis" and speak naturally to interact with your AI assistant.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">Natural Conversation</h3>
+                    <p class="feature-description">Have flowing, contextual discussions with memory of your previous interactions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Text-to-Speech</h3>
+                    <p class="feature-description">Listen to natural-sounding responses through advanced text-to-speech technology.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-title">Knowledge Base</h3>
+                    <p class="feature-description">Access to extensive knowledge across science, technology, history, literature, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3 class="feature-title">Customizable</h3>
+                    <p class="feature-description">Easily modify the wake word, voice, personality, and add custom skills to suit your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="demo" class="section">
+        <div class="container">
+            <h2 class="section-title">Experience JARVIS AI</h2>
+            <div class="demo">
+                <h3 class="demo-title">Ask anything</h3>
+                <div class="demo-box" id="jarvis-demo">
+                    <div class="chat-container" id="chat-container">
+                        <div class="jarvis-message">
+                            <div class="jarvis-avatar"></div>
+                            <div class="message-content">
+                                <p>Hello! I'm JARVIS, your personal AI assistant. How can I help you today?</p>
+                            </div>
+                        </div>
+                        <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                            <div class="jarvis-avatar"></div>
+                            <div class="message-content">
+                                <div class="typing-dots">
+                                    <div class="typing-dot"></div>
+                                    <div class="typing-dot"></div>
+                                    <div class="typing-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="chat-form">
+                        <div class="input-container">
+                            <div class="search-icon">
+                                <svg stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="currentColor" fill="none" height="20" width="20" viewBox="0 0 24 24">
+                                    <circle r="8" cy="11" cx="11"></circle>
+                                    <line y2="16.65" x2="16.65" y1="21" x1="21"></line>
+                                </svg>
+                            </div>
+                            <input class="input" id="chat-input" name="text" type="text" placeholder="Ask JARVIS anything..." autocomplete="off" />
+                            <button type="submit" class="submit-btn" id="submit-btn">
+                                <svg stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="currentColor" fill="none" height="18" width="18" viewBox="0 0 24 24">
+                                    <path d="M22 2L11 13" />
+                                    <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="command-examples">
+                        <p>Try these example commands:</p>
+                        <span class="command">What is JavaScript?</span>
+                        <span class="command">What is a sorting algorithm?</span>
+                        <span class="command">What is a REST API?</span>
+                        <span class="command">How to become a software developer?</span>
+                        <span class="command">Explain recursion.</span>
+                    </div>
+                    <a href="auth.html" class="wide-btn">Explore Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="api" class="section">
+        <div class="container">
+            <h2 class="section-title">API Integration</h2>
+            <div class="code-section">
+                <h3 class="code-title">Connect to Your Own Projects</h3>
+                <div class="code-block">
+                    <div class="code-lang">JavaScript</div>
+                    <span class="code-comment">// Example of how to connect to JARVIS API</span>
+                    <br>
+                    <span class="code-keyword">const</span> <span class="code-function">askJarvis</span> = <span class="code-keyword">async</span> (<span class="code-keyword">query</span>) => {
+                    <br>&nbsp;&nbsp;<span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(<span class="code-string">'https://api.jarvis-ai.com/v1/chat'</span>, {
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;method: <span class="code-string">'POST'</span>,
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;headers: {
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span>,
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">'Authorization'</span>: <span class="code-string">'Bearer YOUR_API_KEY'</span>
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;},
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;body: JSON.stringify({
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;message: query,
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;options: {
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;context: <span class="code-keyword">true</span>,
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;voice: <span class="code-keyword">true</span>
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;})
+                    <br>&nbsp;&nbsp;});
+                    <br>
+                    <br>&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-keyword">await</span> response.json();
+                    <br>};
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="download-section">
+        <div class="container">
+            <h2 class="download-title">Ready to Install JARVIS?</h2>
+            <p>Get the full experience on your desktop or mobile device</p>
+            <a href="#" class="btn download-btn">Download Now</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Documentation</a>
+                <a href="#">GitHub</a>
+                <a href="#">API Reference</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="copyright">© 2025 J.A.R.V.I.S. AI Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="jarvis.js" type="module"></script>
+</body>
+</html>     

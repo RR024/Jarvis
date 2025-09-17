@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Neural Interface</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <div class="quantum-bg">
+        <div class="particle-field" id="particleField"></div>
+    </div>
+    <div class="holo-grid"></div>
+
+    <div class="main-container">
+        <div class="chat-interface">
+            <aside class="chat-history-sidebar">
+                <div class="sidebar-header">
+                    <h2>Chats</h2>
+                    <button id="new-chat-btn" class="new-chat-btn" title="New Chat">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="chat-history-list-container">
+                    <ul class="chat-history-list" id="chat-history-list">
+                    </ul>
+                </div>
+                <div class="user-profile-menu-container">
+                    <div class="user-profile-header" id="userProfileHeader">
+                        <span class="user-profile-icon"></span>
+                        <p id="userProfileName">Username</p>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <a href="#" class="user-menu-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <a href="#" class="user-menu-item">
+                            <i class="fas fa-question-circle"></i> Help & FAQ
+                        </a>
+                        <a href="#" class="user-menu-item sign-out-link" id="signOutBtn">
+                            <i class="fas fa-power-off"></i> Log Out
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="chat-container-main">
+                <header class="chat-main-header">
+                    <div class="header-controls">
+                        <h1>Quantum Neural Interface</h1>
+                    </div>
+                </header>
+                <div class="chat-container" id="chatContainer">
+                    <div class="ai-message">
+                        <div class="ai-avatar"></div>
+                        <div class="message-content">
+                            Hello. I am a large language model, trained by Google. How can I assist you today?
+                        </div>
+                    </div>
+                    <div class="typing-indicator" id="typingIndicator">
+                        <div class="ai-avatar"></div>
+                        <div class="message-content">
+                            <span class="typing-text">Typing...</span>
+                            <div class="typing-dots">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-zone">
+                    <form id="chat-form" class="input-container">
+                        <label for="imageUpload" class="upload-btn" title="Upload Image">
+                            <i class="fas fa-image"></i>
+                        </label>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        <i class="fas fa-microphone" id="micButton" title="Voice Input"></i>
+                        <i class="fas fa-volume-up" id="voiceToggle" title="Enable Voice"></i>
+                        <textarea class="quantum-input" placeholder="Enter your message..." id="messageInput" rows="1"></textarea>
+                        <button type="submit" class="send-orb" id="sendButton" title="Send Message">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2,21L23,12L2,3V10L17,12L2,14V21Z" fill="white"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notificationContainer"></div>
+    <script type="module" src="chat.js"></script>
+</body>
+</html>

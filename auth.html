@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. - Access Neural Interface</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0092ca;
+            --secondary: #005a7a;
+            --accent: #ff6b00;
+            --dark: #202020;
+            --light: #f5f5f5;
+            --ironman: #e62429;
+            --glow: #00b8ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .auth-container {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 1px solid rgba(0, 146, 202, 0.5);
+            box-shadow: 0 0 40px rgba(0, 184, 255, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+
+        .auth-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            position: relative;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 146, 202, 0.1);
+            border: 1px solid rgba(0, 146, 202, 0.3);
+            border-radius: 8px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .auth-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 184, 255, 0.3);
+        }
+
+        .auth-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .auth-button {
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: var(--light);
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+        }
+
+        .separator {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .separator span {
+            padding: 0 15px;
+        }
+
+        .google-btn {
+            background-color: #4285F4;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .google-btn:hover {
+            box-shadow: 0 10px 20px rgba(66, 133, 244, 0.3);
+        }
+
+        .toggle-text {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .toggle-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .toggle-text a:hover {
+            color: var(--glow);
+        }
+
+        .circuit-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(0, 146, 202, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, rgba(0, 146, 202, 0.05) 1px, transparent 1px),
+                linear-gradient(rgba(0, 146, 202, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 146, 202, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px, 50px 50px, 25px 25px, 25px 25px;
+            z-index: 0;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="circuit-overlay"></div>
+    <div class="auth-container">
+        <div class="logo">J.A.R.V.I.S. <span>AI</span></div>
+        <h2 class="auth-title" id="auth-title">Sign In</h2>
+        <form class="auth-form" id="auth-form">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="auth-input" placeholder="Enter your username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="auth-input" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="auth-button" id="auth-button">Sign In</button>
+        </form>
+        <div class="separator"><span>OR</span></div>
+        <button class="auth-button google-btn" id="google-sign-in">
+            <i class="fab fa-google"></i> Sign In with Google
+        </button>
+        <p class="toggle-text">Don't have an account? <a href="#" id="toggle-auth">Sign Up</a></p>
+    </div>
+
+    <script>
+        const authForm = document.getElementById('auth-form');
+        const authTitle = document.getElementById('auth-title');
+        const authButton = document.getElementById('auth-button');
+        const toggleAuthLink = document.getElementById('toggle-auth');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+
+        let isLogin = true;
+
+        // Function to handle form submission
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+
+            if (isLogin) {
+                // Simulate login
+                const storedUser = localStorage.getItem(username);
+                if (storedUser) {
+                    const user = JSON.parse(storedUser);
+                    if (user.password === password) {
+                        localStorage.setItem('currentUser', JSON.stringify({ username: user.username, token: 'mock-token-123' }));
+                        window.location.href = 'chat.html';
+                        alert('Sign-in successful!');
+                    } else {
+                        alert('Incorrect password. Please try again.');
+                    }
+                } else {
+                    alert('User not found. Please sign up.');
+                }
+            } else {
+                // Simulate sign-up
+                if (localStorage.getItem(username)) {
+                    alert('Username already exists. Please choose another one.');
+                } else {
+                    const newUser = { username, password };
+                    localStorage.setItem(username, JSON.stringify(newUser));
+                    localStorage.setItem('currentUser', JSON.stringify({ username, token: 'mock-token-123' }));
+                    window.location.href = 'chat.html';
+                    alert('Sign-up successful! Welcome!');
+                }
+            }
+        });
+
+        // Function to toggle between sign in and sign up
+        toggleAuthLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLogin = !isLogin;
+            if (isLogin) {
+                authTitle.textContent = 'Sign In';
+                authButton.textContent = 'Sign In';
+                toggleAuthLink.textContent = 'Sign Up';
+                document.querySelector('.toggle-text').innerHTML = `Don't have an account? <a href="#" id="toggle-auth">Sign Up</a>`;
+            } else {
+                authTitle.textContent = 'Sign Up';
+                authButton.textContent = 'Sign Up';
+                toggleAuthLink.textContent = 'Sign In';
+                document.querySelector('.toggle-text').innerHTML = `Already have an account? <a href="#" id="toggle-auth">Sign In</a>`;
+            }
+            // Re-attach the event listener to the new element
+            document.getElementById('toggle-auth').addEventListener('click', arguments.callee);
+        });
+
+        // Placeholder for Google Sign-In (requires backend)
+        document.getElementById('google-sign-in').addEventListener('click', () => {
+            alert('Google Sign-In is a premium feature and requires a backend server.');
+        });
+    </script>
+</body>
+</html>
